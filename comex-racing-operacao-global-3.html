@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081827">
+  <title>COMEX RACING | Operação Global 3.0</title>
+  <style>
+    :root{--bg:#071522;--panel:#102638;--panel2:#17364b;--line:#28516a;--gold:#ffc857;--cyan:#46d9e8;--text:#f4f8fb;--muted:#a9bfcc;--green:#67e0a3;--red:#ff7777}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 50% -15%,#1b4861 0,#071522 52%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+    .wrap{width:min(980px,100%);margin:auto;padding:22px 16px 42px}.brand{text-align:center;margin:8px 0 22px}.eyebrow{letter-spacing:.24em;color:var(--cyan);font-size:.72rem;font-weight:800}.brand h1{margin:5px 0;font-size:clamp(2rem,7vw,3.5rem);line-height:1;color:var(--gold);font-style:italic;letter-spacing:.04em;text-shadow:0 4px 0 #704b12}.brand p{color:var(--muted);margin:10px 0 0}
+    .panel{background:linear-gradient(145deg,rgba(23,54,75,.96),rgba(12,32,48,.98));border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 14px 40px #0003}.panel h2{font-size:1.1rem;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+    label{display:block;color:var(--muted);font-size:.85rem;margin:10px 0 6px}input{width:100%;background:#071a29;color:white;border:1px solid #376078;border-radius:10px;padding:13px;font:inherit;outline:none}input:focus{border-color:var(--cyan)}
+    button{border:0;border-radius:11px;padding:13px 16px;font:700 1rem system-ui;cursor:pointer;transition:transform .08s,filter .15s}button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:linear-gradient(100deg,#ffd36d,#f3a928);color:#18202a}.secondary{background:#1d536d;color:white;border:1px solid #3b819b}.danger{background:#642f39;color:#fff;border:1px solid #a84c5a}.wide{width:100%;margin-top:14px}
+    .hint{font-size:.83rem;color:var(--muted);line-height:1.5}.status{padding:11px 13px;border-radius:10px;background:#071a29;border:1px solid var(--line);color:var(--muted);margin:12px 0;font-size:.9rem}.status.ok{color:var(--green)}.status.error{color:#ff9a9a}
+    .hidden{display:none!important}.room-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.code{font-size:1.8rem;letter-spacing:.2em;color:var(--gold);font-weight:900}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--cyan);font-size:.78rem}
+    .track{height:12px;background:#061522;border-radius:99px;overflow:hidden;border:1px solid #284a5d;margin:8px 0 14px}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));border-radius:99px;transition:width .25s}
+    .player{background:#0a1e2d;border:1px solid #24465b;border-radius:12px;padding:12px;margin:9px 0}.player-top{display:flex;justify-content:space-between;gap:10px;font-weight:700}.player small{color:var(--muted)}.player .track{height:8px;margin-bottom:0}
+    .racebox{text-align:center;padding:18px;background:linear-gradient(135deg,#0a1e2c,#173c50);border:1px solid var(--line);border-radius:16px}.big{font-size:clamp(2.4rem,10vw,4rem);font-weight:900;color:var(--gold);line-height:1}.accelerate{font-size:1.2rem;min-height:68px;margin-top:14px;background:linear-gradient(110deg,#ffda78,#f2a928);color:#1b2630;width:min(100%,360px);touch-action:manipulation}.muted{color:var(--muted)}footer{text-align:center;color:#7895a6;font-size:.75rem;margin-top:22px}
+    @media(max-width:520px){.wrap{padding:16px 12px 30px}.panel{padding:15px}.room-head{align-items:flex-start}.code{font-size:1.5rem}}
+  
+.wrap{width:min(1600px,100%)}.brand{text-align:left;border-bottom:2px solid #46d9e8;padding:12px 0 20px}.brand h1{font-size:clamp(30px,5vw,58px)}.subtitle{color:#ffc857;letter-spacing:.2em}.panel{background:linear-gradient(135deg,#102e45,#071827);box-shadow:0 0 24px #00c8ff12}.cockpit{display:grid;grid-template-columns:210px minmax(0,1fr) 260px;gap:12px}.routepanel,.rankpanel{background:#081c2e;border:1px solid #326582;border-radius:14px;padding:12px;min-width:0}.routepanel h2,.rankpanel h2{color:#ffc857}.stage{padding:12px 5px;border-bottom:1px solid #28465a;font-size:13px;color:#a9bfcc}.stage.active{color:#ffc857;background:#ffc85719;border-radius:6px}.stage.done{color:#67e0a3}.racebox{min-width:0;padding:12px}.hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}.hud div{background:#071827;border:1px solid #367e9c;border-radius:9px;padding:8px 3px;font-size:11px;color:#a9bfcc}.hud b{display:block;color:#ffc857;font-size:clamp(12px,1.5vw,20px);margin-top:4px}.scene{position:relative;border:1px solid #46d9e8;border-radius:12px;overflow:hidden}.scene canvas{width:100%;display:block}.sceneLabel{position:absolute;top:10px;left:10px;background:#071827e8;border:1px solid #46d9e8;padding:7px 12px;border-radius:7px;color:#fff;font-weight:bold;font-size:12px}.rankpanel .player-top{flex-wrap:wrap;font-size:13px}#challenge{background:#071827;border:2px solid #46d9e8;border-radius:12px;padding:16px;margin-top:12px;text-align:left}#challenge h3{color:#ffc857;margin:0}#challenge button{text-align:left;min-height:48px}.accelerate{box-shadow:0 0 20px #ffc85730}.big{font-size:32px}body{background:radial-gradient(ellipse at top,#20445f,#06121e 65%)}@media(max-width:1050px){.cockpit{grid-template-columns:minmax(0,1fr) 230px}.routepanel{grid-column:1/-1}.routepanel #stages{display:flex;overflow:auto;gap:8px}.stage{min-width:110px}}@media(max-width:650px){.cockpit{display:flex;flex-direction:column}.routepanel{order:2}.rankpanel{order:3}.racebox{order:1}.hud{grid-template-columns:repeat(2,1fr)}.brand{text-align:center}.panel{padding:10px}.sceneLabel{font-size:10px}.hud b{font-size:16px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="brand">
+    <div class="eyebrow">SIMULADOR EDUCACIONAL DE COMÉRCIO EXTERIOR</div>
+    <h1>🌐 COMEX RACING</h1><strong class="subtitle">OPERAÇÃO GLOBAL · 3.0</strong>
+    <p>Tome decisões, proteja a carga e conclua sua exportação.</p>
+  </header>
+
+  <section id="entry" class="panel">
+    <div class="grid">
+      <div>
+        <h2>🏁 Sala da professora</h2>
+        <label for="teacherName">Nome da professora</label>
+        <input id="teacherName" maxlength="30" value="Professora" autocomplete="name">
+        <button id="createBtn" class="primary wide">CRIAR NOVA CORRIDA</button>
+        <p class="hint">Crie uma sala e compartilhe o código com os alunos.</p>
+      </div>
+      <div>
+        <h2>🚚 Entrar na corrida</h2>
+        <label for="studentName">Nome do aluno</label>
+        <input id="studentName" maxlength="30" placeholder="Digite seu nome">
+        <label for="roomCode">Código da sala</label>
+        <input id="roomCode" maxlength="6" placeholder="Ex.: A7K2Q9" autocapitalize="characters">
+        <button id="joinBtn" class="secondary wide">ENTRAR NA SALA</button>
+        <p class="hint">Use o código informado pela professora.</p>
+      </div>
+    </div>
+    <div id="status" class="status">Conectando ao servidor…</div>
+  </section>
+
+  <section id="lobby" class="panel hidden">
+    <div class="room-head">
+      <div><div class="muted">CÓDIGO DA CORRIDA</div><div id="roomCodeDisplay" class="code">------</div></div>
+      <div><span id="rolePill" class="pill">PARTICIPANTE</span><div id="roomState" class="muted" style="margin-top:8px">Aguardando início</div></div>
+    </div>
+    <p class="hint">Compartilhe o código com os alunos. Todos precisam abrir o mesmo endereço do jogo em seus próprios celulares ou computadores.</p>
+    <h2>👥 Participantes conectados <span id="playerCount" class="pill">0</span></h2>
+    <div id="playersList"><p class="muted">Aguardando participantes…</p></div>
+    <div id="roomNotice" class="status hidden" role="status" aria-live="polite"></div>
+    <div id="teacherControls" class="grid hidden">
+      <button id="startBtn" class="primary">🚦 INICIAR CORRIDA</button>
+      <button id="closeBtn" class="danger">ENCERRAR SALA</button>
+    </div>
+    <button id="leaveBtn" class="secondary wide">SAIR DA SALA</button>
+  </section>
+
+  <section id="race" class="panel hidden">
+    <div class="room-head"><h2>🌍 ROTA INTERNACIONAL</h2><span id="raceState" class="pill">CORRIDA EM ANDAMENTO</span></div>
+    <div class="cockpit"><aside class="routepanel"><h2>OPERAÇÃO DE EXPORTAÇÃO</h2><div id="stages"></div></aside><div class="racebox">
+      <div class="muted">SUA ENTREGA</div>
+      <div id="myProgress" class="big">0%</div>
+      <div class="track"><div id="myFill" class="fill"></div></div>
+      <p id="raceMessage" class="muted">Prepare-se para acelerar!</p>
+      <div id="metrics" class="hud"></div><div class="scene"><canvas id="world" width="960" height="440" aria-label="Cenário animado da operação logística"></canvas><span id="sceneLabel" class="sceneLabel"></span><span id="vehicle" class="hidden"></span></div><div id="challenge" class="hidden"></div><button id="accelerateBtn" class="accelerate" disabled>🚛 ACELERAR ENTREGA</button>
+      <p class="hint">Avance até cada checkpoint e resolva os desafios.</p>
+    </div>
+    <aside class="rankpanel"><button id="exportBtn" class="secondary wide hidden">Exportar notas CSV</button><h2 style="margin-top:20px">🏆 Classificação ao vivo</h2>
+    <div id="racePlayers"></div></aside></div>
+  </section>
+  <footer>COMEX RACING • Operação Global • versão 2.0</footer>
+</main>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+  import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+  import { getDatabase, ref, set, update, get, onValue, onDisconnect, remove, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyD02MhgNwOxtDNqH2W0b0MzUuQb6VZ0uV0",
+    authDomain: "comex-racing-multiplayer.firebaseapp.com",
+    databaseURL: "https://comex-racing-multiplayer-default-rtdb.firebaseio.com",
+    projectId: "comex-racing-multiplayer",
+    storageBucket: "comex-racing-multiplayer.firebasestorage.app",
+    messagingSenderId: "227815621393",
+    appId: "1:227815621393:web:5caf1ab4487b04bb3742b0"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getDatabase(app);
+  const $ = id => document.getElementById(id);
+  let currentUser = null, room = null, isHost = false, myName = "", roomRef = null;
+  let hostUid=null; let roster=[], metaState="waiting", busy=false, me=null;
+  let stopPlayers = null, stopMeta = null, myProgress = 0, raceStarted = false;
+
+  function status(message, type="") {
+    $("status").textContent = message;
+    $("status").className = "status " + type;
+  }
+  function show(id, yes=true) { $(id).classList.toggle("hidden", !yes); }
+  function cleanName(value) { return String(value || "").trim().replace(/\s+/g," ").slice(0,30); }
+  function makeCode() {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    return Array.from({length:6}, () => chars[Math.floor(Math.random()*chars.length)]).join("");
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+  function playerPath() { return `rooms/${room}/players/${currentUser.uid}`; }
+
+  onAuthStateChanged(auth, user => {
+    currentUser = user;
+    if (user) status("Conexão pronta. Crie uma sala ou entre com um código.", "ok");
+  });
+  signInAnonymously(auth).catch(err => status("Falha na autenticação: " + err.message, "error"));
+
+  async function createRoom() {
+    if (!currentUser) return status("Aguarde a conexão com o servidor.", "error");
+    myName = cleanName($("teacherName").value) || "Professora";
+    $("createBtn").disabled = true;
+    try {
+      let code = makeCode();
+      let exists = await get(ref(db, `rooms/${code}/meta`));
+      while (exists.exists()) { code = makeCode(); exists = await get(ref(db, `rooms/${code}/meta`)); }
+      room = code; hostUid=currentUser.uid; isHost = true; roomRef = ref(db, `rooms/${room}`);
+      await set(ref(db, `rooms/${room}/meta`), {
+        hostUid: currentUser.uid, status: "waiting", createdAt: serverTimestamp(), title: "COMEX RACING", version: 2
+      });
+      await enterRoomPlayer();
+      openRoom();
+      status("Sala criada! Compartilhe o código com a turma.", "ok");
+    } catch(err) {
+      room = null; status("Não foi possível criar a sala: " + err.message, "error");
+    } finally { $("createBtn").disabled = false; }
+  }
+
+  async function joinRoom() {
+    if (!currentUser) return status("Aguarde a conexão com o servidor.", "error");
+    myName = cleanName($("studentName").value);
+    const code = $("roomCode").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
+    if (!myName) return status("Digite seu nome para entrar.", "error");
+    if (code.length !== 6) return status("O código da sala deve ter 6 caracteres.", "error");
+    $("joinBtn").disabled = true;
+    try {
+      const snap = await get(ref(db, `rooms/${code}/meta`));
+      if (!snap.exists()) throw new Error("Sala não encontrada. Confira o código.");
+      if (snap.val().version !== 2) throw new Error("Use uma sala da versão 2.0.");
+      if (snap.val().status !== "waiting" && !(await get(ref(db, `rooms/${code}/players/${currentUser.uid}`))).exists()) throw new Error("Corrida já iniciada.");
+      if (snap.val().status === "closed") throw new Error("Esta sala foi encerrada.");
+      room = code; hostUid=snap.val().hostUid; isHost = snap.val().hostUid === currentUser.uid; roomRef = ref(db, `rooms/${room}`);
+      await enterRoomPlayer();
+      openRoom();
+      status("Entrada realizada. Boa corrida!", "ok");
+    } catch(err) {
+      room = null; status(err.message, "error");
+    } finally { $("joinBtn").disabled = false; }
+  }
+
+  async function enterRoomPlayer() {
+    const pRef = ref(db, playerPath());
+    const existing = await get(pRef);
+    me = existing.exists() ? existing.val() : {uid:currentUser.uid,name:myName,progress:0,score:0,step:0,money:50000,mode:"truck",finished:false,joinedAt:serverTimestamp()};
+    myProgress=me.progress;
+    await set(pRef,{...me,online:true});
+    await onDisconnect(pRef).update({online:false});
+  }
+
+  function openRoom() {
+    show("entry", false); show("lobby"); show("race", false);
+    $("roomCodeDisplay").textContent = room;
+    $("rolePill").textContent = isHost ? "PROFESSORA / HOST" : "ALUNO";
+    show("teacherControls", isHost);
+    $("accelerateBtn").disabled = true;
+    if (stopPlayers) stopPlayers();
+    if (stopMeta) stopMeta();
+    stopPlayers = onValue(ref(db, `rooms/${room}/players`), snap => {
+      const players = Object.values(snap.val() || {}); roster=players; me=players.find(p=>p.uid===currentUser.uid)||me; myProgress=me?.progress||0;
+      $("playerCount").textContent = players.filter(p=>p.uid!==hostUid).length;
+      renderPlayers(players.filter(p=>p.uid!==hostUid));
+      refresh();
+      if (isHost && raceStarted && players.some(p=>p.uid!==currentUser.uid) && players.filter(p=>p.uid!==currentUser.uid).every(player => player.finished)) {
+        update(ref(db, `rooms/${room}/meta`), {status:"finished", finishedAt:serverTimestamp()}).catch(() => {});
+      }
+    });
+    stopMeta = onValue(ref(db, `rooms/${room}/meta`), snap => {
+      if (!snap.exists()) return;
+      const meta = snap.val(); metaState=meta.status;
+      $("roomState").textContent = meta.status === "racing" ? "Corrida em andamento" : meta.status === "finished" ? "Corrida finalizada" : meta.status === "closed" ? "Sala encerrada" : "Aguardando início";
+      $("startBtn").disabled = meta.status !== "waiting";
+      if (meta.status === "racing" || meta.status === "finished" || meta.status === "closed") {
+        raceStarted = meta.status === "racing"; refresh();
+        if(isHost && raceStarted && roster.some(p=>p.uid!==currentUser.uid) && roster.filter(p=>p.uid!==currentUser.uid).every(p=>p.finished)) update(ref(db, `rooms/${room}/meta`),{status:"finished",finishedAt:serverTimestamp()}).catch(console.error);
+        show("race");
+        $("raceState").textContent = raceStarted ? "CORRIDA EM ANDAMENTO" : "CORRIDA FINALIZADA";
+        $("accelerateBtn").disabled = !raceStarted || myProgress >= 100;
+        refresh();
+      } else {
+        raceStarted = false; show("race", false);
+      }
+      if (meta.status === "closed") {
+        $("raceMessage").textContent = "A sala foi encerrada pela professora.";
+        $("accelerateBtn").disabled = true;
+      }
+    });
+  }
+
+  function renderPlayers(players) {
+    players.sort((a,b) => (b.score||0)-(a.score||0)||b.progress-a.progress||(a.finishedAt||Infinity)-(b.finishedAt||Infinity));
+    const html = players.map((p,i) => {
+      const progress = Math.max(0,Math.min(100,Number(p.progress||0)));
+      const name = escapeHtml(p.name || "Participante");
+      return `<div class="player"><div class="player-top"><span>${i+1}º ${name}${p.uid===currentUser?.uid?" (você)":""}</span><span>${progress}% · ${p.score||0} pts ${p.finished?"🏁":""}</span></div><div class="track"><div class="fill" style="width:${progress}%"></div></div><small>${p.finished?"Entrega concluída": "Em trânsito"} · ${p.online?"Online":"Desconectado"}${isHost?" · Nota: "+((p.score||0)/10).toFixed(1):""}</small></div>`;
+    }).join("") || '<p class="muted">Aguardando participantes…</p>';
+    $("playersList").innerHTML = html;
+    $("racePlayers").innerHTML = html;
+    $("myProgress").textContent = myProgress + "%";
+    $("myFill").style.width = myProgress + "%";
+  }
+
+  function roomNotice(message, type="") {
+    const el = $("roomNotice");
+    el.textContent = message;
+    el.className = "status " + type;
+    el.classList.remove("hidden");
+  }
+
+  async function startRace() {
+    if (!isHost || !room) {
+      roomNotice("Somente a professora que criou a sala pode iniciar a corrida.", "error");
+      return;
+    }
+    const button = $("startBtn");
+    button.disabled = true;
+    button.textContent = "INICIANDO…";
+    try {
+      const metaRef = ref(db, `rooms/${room}/meta`);
+      const before = await get(metaRef);
+      if (!before.exists()) throw new Error("Os dados desta sala não foram encontrados.");
+      if (before.val().hostUid !== currentUser.uid) {
+        throw new Error("Esta conta não está identificada como responsável pela sala. Saia e crie uma nova sala para testar.");
+      }
+      await update(metaRef, {status:"racing", startedAt:serverTimestamp()});
+      const after = await get(metaRef);
+      if (!after.exists() || after.val().status !== "racing") {
+        throw new Error("O Firebase não confirmou a mudança para corrida em andamento.");
+      }
+      roomNotice("Corrida iniciada! A atualização foi confirmada pelo Firebase.", "ok");
+    } catch(err) {
+      roomNotice("Não foi possível iniciar a corrida. Detalhe: " + (err.code ? err.code + " — " : "") + err.message, "error");
+      button.disabled = false;
+    } finally {
+      button.textContent = "🚦 INICIAR CORRIDA";
+    }
+  }
+
+  const challenges=[
+  ["Documentação de exportação","Qual documento registra valor, vendedor e comprador?",["Packing List","Commercial Invoice","Certificado de Origem"],1,"A fatura comercial registra os dados comerciais."],
+  ["Terminal internacional","Carga urgente de alto valor: qual modal prioriza prazo?",["Navio — R$ 6.000","Avião — R$ 18.000","Caminhão para cruzar o oceano"],1,"O aéreo costuma reduzir o tempo de trânsito."],
+  ["Fiscalização aduaneira","Qual documento detalha volumes e embalagens?",["Packing List","Contrato de câmbio","AWB"],0,"O Packing List detalha os volumes."],
+  ["Segurança da carga","Há suspeita de violação do lacre. O que fazer?",["Ignorar para ganhar tempo","Confrontar suspeitos","Comunicar a central e seguir o protocolo"],2,"Priorize a segurança e os procedimentos."],
+  ["Transporte internacional","Qual documento corresponde ao modal escolhido?",["Bill of Lading","AWB","Nota de ponto"],0,"B/L é marítimo; AWB é aéreo."],
+  ["Aduana","Qual código classifica fiscalmente mercadorias no Mercosul?",["CEP","NCM","CNPJ"],1,"A NCM classifica mercadorias."],
+  ["Distribuição rodoviária","Uma rodovia está interditada. Qual decisão é adequada?",["Forçar a passagem","Abandonar a carga","Replanejar a rota e informar o cliente"],2,"Replanejar reduz riscos e melhora a comunicação."],
+  ["Avaria","A embalagem chegou danificada. Qual procedimento?",["Registrar a ocorrência e avaliar a integridade","Ocultar o dano","Entregar sem conferência"],0,"Registre e avalie a avaria antes da entrega."],
+  ["Controle de comércio exterior","Qual sistema integra registros e controles brasileiros de comércio exterior?",["eSocial","Siscomex","SUS"],1,"O Siscomex integra controles de comércio exterior."],
+  ["Entrega final","Como comprovar a entrega?",["Apagar os registros","Confirmar recebimento e registrar ocorrências","Dispensar conferência"],1,"A confirmação documenta a entrega."]];
+  function refresh(){
+    if(!me)return; const step=me.step||0, gate=(step+1)*10;
+    $("myProgress").textContent=me.progress+"%"; $("myFill").style.width=me.progress+"%";
+    $("metrics").innerHTML=[['SALDO',Number(me.money||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})],['PONTUAÇÃO',`${Number(me.score||0)}/100`],['INTEGRIDADE',`${Number(me.integrity??100)}%`],['DESAFIOS',`${Number(step)}/10`]].map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('');
+    $("stages").innerHTML=challenges.map((q,i)=>`<div class="stage ${i<step?'done':i===step?'active':''}">${i<step?'✓':i===step?'▶':'○'} ${i+1}. ${q[0]}</div>`).join('');
+    $("vehicle").textContent=me.progress>=100?"🏁":me.progress>=70?"🚛":me.progress>=20?(me.mode==="plane"?"✈️":"🚢"):"🚛";
+    show("exportBtn",isHost); if(isHost){$("metrics").innerHTML=`<div>ALUNOS<b>${roster.filter(p=>p.uid!==hostUid).length}</b></div><div>CONCLUÍRAM<b>${roster.filter(p=>p.uid!==hostUid&&p.finished).length}</b></div>`;show("challenge",false);$("accelerateBtn").disabled=true;$("raceMessage").textContent="Painel da professora: acompanhe os alunos e exporte as notas.";return;} const pending=raceStarted&&!me.finished&&step<10&&me.progress>=gate;
+    show("challenge",pending); $("accelerateBtn").disabled=busy||!raceStarted||me.finished||pending;
+    $("raceMessage").textContent=me.feedback||(me.finished?"Entrega concluída! Aguarde os colegas.":raceStarted?"Avance até o próximo checkpoint.":"Corrida finalizada.");
+    if(pending){const q=challenges[step], el=$("challenge");el.replaceChildren(); const h=document.createElement("h3");h.textContent=q[0];el.append(h);const p=document.createElement("p");p.textContent=q[1];el.append(p);q[2].forEach((label,i)=>{const b=document.createElement("button");b.className="secondary wide";b.textContent=label;b.disabled=busy;b.onclick=()=>answer(i);el.append(b);});}
+  }
+  async function saveMove(patch){if(busy||!raceStarted)return;busy=true;refresh();try{await update(ref(db,playerPath()),patch);}catch(e){roomNotice("Falha ao salvar: "+e.message,"error");}finally{busy=false;refresh();}}
+  async function accelerate(){if(!me||me.finished||busy||!raceStarted)return;const gate=((me.step||0)+1)*10;if(me.progress>=gate)return;await saveMove({progress:Math.min(gate,me.progress+5),feedback:"Avançando pela rota internacional…"});}
+  async function answer(i){const step=me.step||0;if(!raceStarted||busy||step>=10||me.progress<(step+1)*10)return;const q=challenges[step], correct=i===(step===4&&me.mode==="plane"?1:q[3]);let mode=me.mode,money=me.money-(correct?0:1500);if(step===1){mode=i===1?"plane":"ship";money-=mode==="plane"?18000:6000;}const patch={integrity:Math.max(0,(me.integrity??100)-(!correct&&[3,7].includes(step)?10:0)),step:step+1,score:(me.score||0)+(correct?10:0),money,mode,finished:step===9,feedback:(correct?"Correto! +10 pontos. ":"Incorreto. Multa de R$ 1.500. ")+q[4]};if(step===9)patch.finishedAt=serverTimestamp();await saveMove(patch);}
+  $("exportBtn").onclick=()=>{if(!isHost)return;const cell=v=>'"'+String(v).replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';const rows=[["Nome","Pontos","Nota","Progresso","Desafios","Concluiu"],...roster.filter(p=>p.uid!==currentUser.uid).map(p=>[p.name,p.score||0,((p.score||0)/10).toFixed(1).replace('.',','),p.progress,p.step||0,p.finished?"Sim":"Não"])];const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(cell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='notas-'+room+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+
+  async function closeRoom() {
+    if (!isHost || !room) return;
+    if (!confirm("Deseja encerrar esta sala para todos?")) return;
+    try { await update(ref(db, `rooms/${room}/meta`), {status:"closed", closedAt:serverTimestamp()}); }
+    catch(err) { status("Erro ao encerrar sala: " + err.message, "error"); }
+  }
+
+  async function leaveRoom() {
+    if (stopPlayers) stopPlayers(); if (stopMeta) stopMeta();
+    try { if (room && currentUser) await onDisconnect(ref(db, playerPath())).cancel(); if(room && currentUser) await update(ref(db, playerPath()),{online:false}); } catch(e) {}
+    room = null; roomRef = null; isHost = false; raceStarted = false; myProgress = 0; me=null; roster=[];
+    show("lobby", false); show("race", false); show("entry", true);
+    status("Você saiu da sala. Pode entrar em outra corrida.", "ok");
+  }
+
+
+  const cv=$("world"), cx=cv.getContext('2d');
+  function poly(points,color){cx.fillStyle=color;cx.beginPath();points.forEach(([x,y],i)=>i?cx.lineTo(x,y):cx.moveTo(x,y));cx.closePath();cx.fill();}
+  function block(x,y,w,h,color){cx.fillStyle=color;cx.fillRect(x,y,w,h);poly([[x,y],[x+14,y-10],[x+w+14,y-10],[x+w,y]],'#a9c2cb');poly([[x+w,y],[x+w+14,y-10],[x+w+14,y+h-10],[x+w,y+h]],'#243e50');}
+  function truck(x,y){cx.save();cx.translate(x,y);block(-85,-85,135,75,'#18578c');block(50,-62,48,52,'#e4eaf0');cx.fillStyle='#16354c';cx.fillRect(58,-54,30,20);cx.fillStyle='#ffc857';cx.font='bold 18px system-ui';cx.fillText('COMEX',-65,-45);cx.fillText('RACING',-65,-23);[-60,28,76].forEach(x=>{cx.fillStyle='#101923';cx.beginPath();cx.arc(x,0,15,0,7);cx.fill();cx.fillStyle='#8197a7';cx.beginPath();cx.arc(x,0,6,0,7);cx.fill()});cx.restore();}
+  function drawWorld(t){requestAnimationFrame(drawWorld);if($("race").classList.contains('hidden'))return;let p=me?.progress||0,step=me?.step||0,mode=me?.mode||'truck';let sea=step>=4&&step<6,port=step>=1&&step<4,air=sea&&mode==='plane';let sky=cx.createLinearGradient(0,0,0,260);sky.addColorStop(0,'#17669d');sky.addColorStop(1,'#b5e3ef');cx.fillStyle=sky;cx.fillRect(0,0,960,440);cx.fillStyle='#f7e3a5';cx.beginPath();cx.arc(790,65,32,0,7);cx.fill();for(let i=0;i<7;i++){let x=(i*170+t*.008)%1150-90;cx.fillStyle='#ffffffa0';cx.beginPath();cx.ellipse(x,70+i%3*25,60,13,0,0,7);cx.fill()}
+  if(sea){cx.fillStyle=air?'#7ab4d5':'#126b94';cx.fillRect(0,210,960,230);for(let i=0;i<18;i++){cx.fillStyle='#b0e9f455';cx.fillRect((i*89+t*.035)%1000,225+i*12,65,3)}if(air){cx.save();cx.translate(470,210+Math.sin(t/450)*8);poly([[-180,0],[-20,-20],[160,-13],[205,0],[160,16],[-180,16]],'#eaf5fa');poly([[-40,0],[-130,95],[-70,95],[70,0]],'#a4b8c8');poly([[-145,0],[-185,-65],[-150,-65],[-95,0]],'#ffc857');cx.restore()}else{cx.save();cx.translate(470,290+Math.sin(t/500)*5);poly([[-240,0],[245,0],[190,70],[-200,70]],'#112f51');poly([[-200,50],[205,50],[190,70],[-200,70]],'#a84438');for(let i=0;i<7;i++)for(let j=0;j<2;j++)block(-190+i*48,-30-j*29,42,27,['#bd513d','#e1ae43','#287d9e'][(i+j)%3]);block(155,-100,65,100,'#e8edf0');cx.restore()}}
+  else{cx.fillStyle=port?'#9aaab0':'#56835b';cx.fillRect(0,205,960,235);poly([[420,205],[540,205],[880,440],[80,440]],'#364650');for(let i=0;i<8;i++){let z=((i/8+t/1700)%1),y=205+235*z*z,w=2+10*z;poly([[480-w,y],[480+w,y],[480+w,y+5+24*z],[480-w,y+5+24*z]],'#f8d36d')}if(port||step===6||step===8){for(let i=0;i<5;i++){let x=30+i*65;block(x,190-i%2*25,57,48,['#bd513d','#e1ae43','#287d9e'][i%3]);block(700+i*47,190,43,50,'#386b8b')}for(let x of [160,760]){cx.strokeStyle='#e5ad35';cx.lineWidth=12;cx.beginPath();cx.moveTo(x,210);cx.lineTo(x,55);cx.lineTo(x+120,55);cx.stroke();cx.lineWidth=2;cx.beginPath();cx.moveTo(x+90,55);cx.lineTo(x+90,150);cx.stroke()}if(step===2||step===6||step===8){block(570,160,110,70,'#d8e4e8');cx.fillStyle='#09283c';cx.font='bold 16px system-ui';cx.fillText('ADUANA',585,185)}}else{for(let i=0;i<6;i++){let x=40+i*155;block(x,165,45,40,'#6b8996')}}truck(460,355+Math.sin(t/160)*2)}
+  $("sceneLabel").textContent=me?.finished?'ENTREGA CONCLUÍDA':sea?(air?'TRAVESSIA AÉREA':'TRAVESSIA MARÍTIMA'):port?'TERMINAL INTERNACIONAL':step>=6?'DISTRIBUIÇÃO E ENTREGA':'ROTA RODOVIÁRIA';}
+  requestAnimationFrame(drawWorld);
+
+  $("createBtn").addEventListener("click", createRoom);
+  $("joinBtn").addEventListener("click", joinRoom);
+  $("startBtn").addEventListener("click", startRace);
+  $("accelerateBtn").addEventListener("click", accelerate);
+  $("closeBtn").addEventListener("click", closeRoom);
+  $("leaveBtn").addEventListener("click", leaveRoom);
+  $("roomCode").addEventListener("input", e => e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6));
+</script>
+</body>
+</html>
